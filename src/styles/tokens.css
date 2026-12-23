@@ -1,0 +1,58 @@
+/*
+ * Design tokens: the single source of truth for colour, type, radius and motion.
+ * Contrast requirements for these values are enforced in tokens.test.ts.
+ *
+ * Tailwind's default palette, type scale and radii are removed so that
+ * off-system values do not compile.
+ */
+@theme {
+  --color-*: initial;
+
+  /* Surfaces */
+  --color-background: #111318;
+  --color-surface: #20232c;
+  --color-surface-hover: #292d38;
+
+  /* Text */
+  --color-foreground: #ededef;
+  --color-muted: #a1a1aa;
+
+  /* Lines. `border` is decorative; `control` marks the edge of inputs and buttons. */
+  --color-border: #2e323d;
+  --color-control: #6b7280;
+
+  /*
+   * Accent.
+   * accent        brand colour: focus rings, selection marks, non-text indicators
+   * accent-solid  filled controls that carry white text
+   * accent-text   accent-coloured text on dark surfaces
+   */
+  --color-accent: #8b5cf6;
+  --color-accent-solid: #7c3aed;
+  --color-accent-solid-hover: #6d28d9;
+  --color-accent-text: #a78bfa;
+  --color-on-accent: #ffffff;
+
+  --font-*: initial;
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
