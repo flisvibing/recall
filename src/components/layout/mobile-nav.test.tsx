@@ -2,7 +2,7 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { renderAt } from '@/test/render-at';
+import { appUrl, renderAt } from '@/test/render-at';
 
 describe('MobileNav drawer', () => {
   it('opens from the menu button and closes on Escape, returning focus', async () => {
@@ -76,7 +76,7 @@ describe('MobileNav drawer', () => {
     const { router } = renderAt('/documents');
 
     await act(async () => {
-      await router.navigate('/images');
+      await router.navigate(appUrl('/images'));
     });
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Images' })).toBeTruthy();

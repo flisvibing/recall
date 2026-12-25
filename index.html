@@ -7,6 +7,24 @@
     <meta name="theme-color" content="#111318" />
     <link rel="icon" href="data:," />
     <title>Recall</title>
+    <script>
+      /*
+       * GitHub Pages answers unknown paths with 404.html, which stashes the requested
+       * path here and sends the browser to the app shell. Restore it before the router
+       * reads the URL, so deep links keep their address.
+       */
+      (function () {
+        try {
+          var target = sessionStorage.getItem('recall:redirect');
+          if (target) {
+            sessionStorage.removeItem('recall:redirect');
+            history.replaceState(null, '', target);
+          }
+        } catch (error) {
+          /* Storage can be unavailable in restricted privacy modes; the app still loads. */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
