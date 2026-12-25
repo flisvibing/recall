@@ -38,7 +38,7 @@ export function AppShell() {
         <main
           id="main"
           tabIndex={-1}
-          className="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable] focus:outline-none"
+          className="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]"
         >
           <div className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
             <Outlet />

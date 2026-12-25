@@ -13,7 +13,10 @@ type SidebarProps = {
  */
 export function Sidebar({ onNavigate }: SidebarProps) {
   return (
-    <div className="flex h-full w-60 min-h-0 flex-col border-e border-border bg-background">
+    <aside
+      aria-label="Sidebar"
+      className="flex h-full w-60 min-h-0 flex-col border-e border-border bg-background"
+    >
       <div className="flex h-14 shrink-0 items-center px-4">
         <span className="text-lg font-medium">Recall</span>
       </div>
@@ -47,6 +50,6 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         </ul>
         <p className="px-2.5 pt-2 pb-1 text-xs text-muted">{storageNote}</p>
       </div>
-    </div>
+    </aside>
   );
 }

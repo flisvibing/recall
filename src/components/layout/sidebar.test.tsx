@@ -6,6 +6,15 @@ import { navigation, storageNote } from '@/config/navigation';
 import { renderAt } from '@/test/render-at';
 
 describe('Sidebar', () => {
+  it('is an aside landmark containing the primary navigation', () => {
+    renderAt('/');
+
+    const sidebar = screen.getByRole('complementary', { name: 'Sidebar' });
+    expect(sidebar.tagName).toBe('ASIDE');
+    // Destinations live inside the named navigation, inside the aside.
+    expect(sidebar.querySelector('nav[aria-label="Primary"]')).not.toBeNull();
+  });
+
   it('renders every destination', () => {
     renderAt('/');
 

@@ -24,9 +24,20 @@ describe('AppShell', () => {
   it('provides the expected landmarks', () => {
     renderAt('/');
 
+    const sidebar = screen.getByRole('complementary', { name: 'Sidebar' });
+    expect(sidebar.tagName).toBe('ASIDE');
     expect(screen.getByRole('navigation', { name: 'Primary' })).toBeTruthy();
     expect(screen.getByRole('banner')).toBeTruthy();
     expect(screen.getByRole('main')).toBeTruthy();
+  });
+
+  it('keeps keyboard focus visible when the skip link moves it to the content', () => {
+    renderAt('/');
+
+    const main = screen.getByRole('main');
+    expect(main.getAttribute('tabindex')).toBe('-1');
+    // No outline reset: the global :focus-visible ring must still apply here.
+    expect(main.className).not.toMatch(/outline-none/);
   });
 
   it('keeps a single h1 per page', async () => {
