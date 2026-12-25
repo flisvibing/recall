@@ -19,10 +19,11 @@ derives the router base from the build, so links and deep links work under that 
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds, runs `npm run check` and publishes `dist` to GitHub
-Pages on every push to `main` (or manually via `workflow_dispatch`). Repository settings
-must keep **Pages → Source: GitHub Actions**. Details and limitations are in
-`docs/sections/1.7-github-pages.md`.
+Publishing to `https://flisvibing.github.io/recall/` needs two one-time steps in the GitHub
+UI, because the workflow file and the Pages setting are outside what an agent session can
+change: add `.github/workflows/deploy.yml` (full YAML in
+`docs/sections/1.7-github-pages.md`) and set **Settings → Pages → Source: GitHub Actions**.
+After that, every push to `main` builds, runs `npm run check` and deploys `dist`.
 
 Work proceeds one reviewed section at a time. See `docs/sections/`.
 
