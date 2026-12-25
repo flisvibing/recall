@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { renderAt } from '@/test/render-at';
@@ -39,6 +39,48 @@ describe('MobileNav drawer', () => {
       expect(screen.queryByRole('dialog')).toBeNull();
     });
     expect(await screen.findByRole('heading', { level: 1, name: 'Images' })).toBeTruthy();
+  });
+
+  it('stays closed after Back and Forward navigation', async () => {
+    const { router } = renderAt('/documents', {
+      initialEntries: ['/search', '/documents'],
+    });
+
+    const trigger = screen.getByRole('button', { name: 'Open navigation' });
+    fireEvent.click(trigger);
+    expect(await screen.findByRole('dialog', { name: 'Navigation' })).toBeTruthy();
+
+    // Back to /search: the drawer must close.
+    await act(async () => {
+      await router.navigate(-1);
+    });
+    expect(await screen.findByRole('heading', { level: 1, name: 'Search' })).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    // Forward back to /documents: the drawer must not reappear.
+    await act(async () => {
+      await router.navigate(1);
+    });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Documents' }),
+    ).toBeTruthy();
+    expect(
+      screen
+        .getByRole('button', { name: 'Open navigation' })
+        .getAttribute('aria-expanded'),
+    ).toBe('false');
+  });
+
+  it('opens only when the menu button is pressed, not on navigation', async () => {
+    const { router } = renderAt('/documents');
+
+    await act(async () => {
+      await router.navigate('/images');
+    });
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Images' })).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('shows the current page title in the narrow-screen bar', () => {
