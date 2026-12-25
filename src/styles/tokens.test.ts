@@ -1,3 +1,5 @@
+// Reads tokens.css from disk, so it needs Node rather than the jsdom default.
+// @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 

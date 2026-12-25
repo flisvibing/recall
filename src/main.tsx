@@ -2,8 +2,9 @@ import '@fontsource-variable/ibm-plex-sans';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { RouterProvider } from 'react-router';
 
-import { App } from './App';
+import { router } from './app/router';
 import './index.css';
 
 const container = document.getElementById('root');
@@ -13,6 +14,6 @@ if (!container) {
 
 createRoot(container).render(
   <StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </StrictMode>,
 );
