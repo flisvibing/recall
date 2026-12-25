@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Recall</title>
+    <script>
+      /*
+       * GitHub Pages serves this file for any path it has no file for. Stash the
+       * requested path and send the browser to the app shell, which restores it
+       * (see the inline script in index.html). Without this, a reload or a shared link
+       * to /recall/documents would 404.
+       */
+      (function () {
+        try {
+          var base = '/' + (location.pathname.split('/')[1] || '') + '/';
+          sessionStorage.setItem(
+            'recall:redirect',
+            location.pathname + location.search + location.hash,
+          );
+          location.replace(base);
+        } catch (error) {
+          location.replace('/');
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
